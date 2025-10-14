@@ -8,6 +8,6 @@ add_executable(net_simulation main.cpp
         include/Timer.h
         src/NetworkTopology.cpp
         include/NetworkTopology.h
-        Graph.cpp
-        Graph.h
+        src/Graph.cpp
+        include/Graph.h
 )
