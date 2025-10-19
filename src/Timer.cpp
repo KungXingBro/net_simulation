@@ -32,7 +32,7 @@ void Timer::stop()
     running = false;
 }
 
-void Timer::onTick()
+void Timer::onTick() const
 {
     std::cout << "Timer onTick" << getCurrentTime() << std::endl;
 }

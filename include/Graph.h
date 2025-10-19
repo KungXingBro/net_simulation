@@ -23,9 +23,17 @@ public:
     // 计算从 src 到 dst 的最短路径（基于 Link::weight）
     PathResult shortestPath(const NodeID& src, const NodeID& dst) const;
 
-    // 可选：提供只读访问点和边的接口（语义清晰）
+    // 将拓扑中的节点和链路抽象成点和边
     std::vector<NodeID> getPoints(NetworkTopology& topo) const;
     std::vector<Link> getEdges(NetworkTopology& topo) const; // (src, dst)
+
+    // =================operation================
+    // 计算最短路
+
+    // 对图进行拆分，划分子网
+
+    //
+
 
 
 private:

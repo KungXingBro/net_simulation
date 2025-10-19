@@ -10,4 +10,16 @@ add_executable(net_simulation main.cpp
         include/NetworkTopology.h
         src/Graph.cpp
         include/Graph.h
+        src/EventScheduler.cpp
+        include/EventScheduler.h
+        src/TopoEvent.cpp
+        include/TopoEvent.h
+        src/TrafficEvent.cpp
+        include/TrafficEvent.h
+        src/Event.cpp
+        include/Event.h
+        src/Statistic.cpp
+        include/Statistic.h
+        src/Queue.cpp
+        include/Queue.h
 )

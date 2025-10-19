@@ -30,8 +30,10 @@ struct Node
     NodeID id;
     std::string name;
     NodeType type;
-    double x = 0.0, y = 0.0;
-    double speed;
+    double x = 0.0, y = 0.0;    // 节点位置
+    double speed;       // 节点移动速度
+    double memoryTotal;     // 节点缓存总量
+    double memoryUsed = 0.0;      // 节点已使用的内存
 };
 
 struct Link
@@ -67,6 +69,7 @@ public:
     bool hasLink(const LinkID& id) const;
     size_t nodeCount() const { return nodes_.size(); }
     size_t linkCount() const { return links_.size(); }
+    void topoReader();      // 拓扑文件读取
 
     void show() const;
 

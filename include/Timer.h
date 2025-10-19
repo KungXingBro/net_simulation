@@ -8,6 +8,8 @@
 #include <chrono>
 #include <thread>
 
+// 自定义时间类型：系统时间和仿真时间
+
 class Timer
 {
 public:
@@ -15,14 +17,14 @@ public:
     ~Timer();
     void start();
     void stop();
+    std::string getCurrentTime() const;
+
+    void onTick() const;
 
 private:
     int interval;    // 间隔
     bool running = true;
 
-    void onTick();
-
-    std::string getCurrentTime() const;
 };
 
 
