@@ -10,6 +10,18 @@
 #include "NetworkTopology.h"
 
 
+struct Point
+{
+   std::string id;
+    std::vector<std::string> neighbors;
+};
+struct Edge
+{
+    std::string src, dst;
+    double weight;
+
+};
+
 struct PathResult
 {
     std::vector<NodeID> path;
@@ -31,7 +43,9 @@ public:
     // 计算最短路
 
     // 对图进行拆分，划分子网
+    void partition(std::vector<NodeID>& points, std::vector<Link>& edges);
 
+    //
     //
 
 
@@ -39,6 +53,8 @@ public:
 private:
     // 构建邻接表：node -> [(neighbor, weight)]
     std::unordered_map<NodeID, std::vector<std::pair<NodeID, double>>> buildGraph() const;
+    std::vector<Point> points;
+    std::vector<Edge> edges;
 };
 
 

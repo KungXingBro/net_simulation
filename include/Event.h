@@ -6,16 +6,17 @@
 #define NET_SIMULATION_EVENT_H
 #include <chrono>
 
-#include "Timer.h"
-
 using TimePoint = std::chrono::steady_clock::time_point;
 
 class Event
 {
 public:
-    TimePoint sheduledTime;
+    virtual ~Event() = default;
+    virtual void execute() = 0;
+    TimePoint scheduledTime;
 
-
+protected:
+    Event(TimePoint time) : scheduledTime(time) {}
 };
 
 

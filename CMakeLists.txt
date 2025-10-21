@@ -22,4 +22,10 @@ add_executable(net_simulation main.cpp
         include/Statistic.h
         src/Queue.cpp
         include/Queue.h
+        src/Tool.cpp
+        include/Tool.h
+        src/Traffic.cpp
+        include/Traffic.h
+        include/ThreadPool.h
+        include/Locker.h
 )

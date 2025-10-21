@@ -6,7 +6,7 @@
 #include <iostream>
 #include <ostream>
 
-Timer::Timer(int interval_seconds) : interval(interval_seconds), running(false) {}
+Timer::Timer(int interval_ms) : interval(interval_ms), running(false) {}
 
 Timer::~Timer()
 = default;
@@ -34,7 +34,10 @@ void Timer::stop()
 
 void Timer::onTick() const
 {
-    std::cout << "Timer onTick" << getCurrentTime() << std::endl;
+    std::cout << "Timer onTick: " << getCurrentTime() << std::endl;
+    if (tickCallback) {
+        tickCallback();
+    }
 }
 
 std::string Timer::getCurrentTime() const
@@ -46,3 +49,6 @@ std::string Timer::getCurrentTime() const
     return time_str;
 }
 
+void Timer::setOnTickCallback(std::function<void()> callback) {
+    tickCallback = std::move(callback);
+}

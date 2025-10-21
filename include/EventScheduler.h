@@ -5,25 +5,43 @@
 #ifndef NET_SIMULATION_EVENTSCHEDULER_H
 #define NET_SIMULATION_EVENTSCHEDULER_H
 
+#include "Event.h"
+#include "NetworkTopology.h"
+#include <vector>
+#include <memory>
+#include <queue>
+#include <mutex>
+#include <condition_variable>
+
+// 用于优先队列的比较函数
+struct EventComparator {
+    bool operator()(const std::shared_ptr<Event>& a, const std::shared_ptr<Event>& b) {
+        return a->scheduledTime > b->scheduledTime;  // 最小堆
+    }
+};
 
 class EventScheduler
 {
 public:
+    explicit EventScheduler(NetworkTopology& topology);
+    
     void run();
+    
+    // 添加各种事件
+    void addEvent(std::shared_ptr<Event> event);
+    
     // 拓扑事件处理
-
-    // 入队所有待处理拓扑事件
-
-    // 用线程池多线程调用事件队列中的事件
-
-    // 分批次多线程处理拓扑事件
-
-    // 出队等待所有拓扑事件结束
+    void handleTopoEvent();
 
     // traffic事件处理
+    void handleTrafficEvent();
 
 private:
-
+    NetworkTopology& networkTopology;
+    std::priority_queue<std::shared_ptr<Event>, std::vector<std::shared_ptr<Event>>, EventComparator> eventQueue;
+    std::mutex queueMutex;
+    std::condition_variable conditionVar;
+    bool running = false;
 };
 
 

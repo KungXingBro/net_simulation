@@ -1,71 +1,86 @@
 //
 // Created by 10704 on 2025/10/14.
 //
-/*
- * 成员属性：
- *      时间戳：timestamp
- *      节点：
- *      链路：
- * 成员方法：
- *      拓扑事件生成
- *      拓扑事件处理
- *          节点更新
- *          链路更新
- *      拓扑事件
- *
-*/
 
 #ifndef NET_SIMULATION_TOPOEVENT_H
 #define NET_SIMULATION_TOPOEVENT_H
 
+#include "Event.h"
 #include "NetworkTopology.h"
+#include <string>
 
-enum class TopoEventType
-{
-    NODE_ADD,
-    NODE_REMOVE,
-    NODE_MODIFY,
-    NODE_FAILURE,
-    LINK_ADD,
-    LINK_REMOVE,
-    LINK_MODIFY
-};
-
-/**
- *拓扑事件类
- *谁创建   谁删除
- *拓扑事件的创建
- *拓扑事件的删除
- *1. 节点位置更新
- *2. 节点容量更新（缓存）
- *3. 节点状态更新
- *1. 链路延迟的计算
- *2. 链路权重的计算
- *3. 链路可用带宽的计算
-*/
-class TopoEvent
+// 拓扑变化事件：添加节点
+class AddNodeEvent : public Event
 {
 public:
-    double timestamp;
+    AddNodeEvent(TimePoint time, Node node);
+
+    void execute() override;
+
+private:
     Node node;
-    Link link;
-    TopoEventType eventType;
-
-    // 拓扑事件的创建
-    void TopoEventCreate();
-
-    // 拓扑事件的删除
-    void TopoEventRelease();
-
-    // 1. 节点位置更新
-    // 2. 节点容量更新（缓存）
-    // 3. 节点状态更新
-    // 1. 链路延迟的计算
-    // 2. 链路权重的计算
-    // 3. 链路可用带宽的计算
-
-
 };
 
+// 拓扑变化事件：删除节点
+class RemoveNodeEvent : public Event
+{
+public:
+    RemoveNodeEvent(TimePoint time, std::string nodeId);
+
+    void execute() override;
+
+private:
+    std::string nodeId;
+};
+
+// 拓扑变化事件：更新节点位置
+class UpdateNodePositionEvent : public Event
+{
+public:
+    UpdateNodePositionEvent(TimePoint time, std::string nodeId, double x, double y);
+
+    void execute() override;
+
+private:
+    std::string nodeId;
+    double x, y;
+};
+
+// 拓扑变化事件：添加链路
+class AddLinkEvent : public Event
+{
+public:
+    AddLinkEvent(TimePoint time, Link link);
+
+    void execute() override;
+
+private:
+    Link link;
+};
+
+// 拓扑变化事件：删除链路
+class RemoveLinkEvent : public Event
+{
+public:
+    RemoveLinkEvent(TimePoint time, std::string linkId);
+
+    void execute() override;
+
+private:
+    std::string linkId;
+};
+
+// 拓扑变化事件：更新链路带宽
+class UpdateLinkBandwidthEvent : public Event
+{
+public:
+    UpdateLinkBandwidthEvent(TimePoint time, std::string linkId, double bandwidth);
+
+    void execute() override;
+
+private:
+    std::string linkId;
+    double bandwidth;
+};
 
 #endif //NET_SIMULATION_TOPOEVENT_H
