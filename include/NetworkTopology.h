@@ -34,6 +34,7 @@ struct Node
     double speed;       // 节点移动速度
     double memoryTotal;     // 节点缓存总量
     double memoryUsed = 0.0;      // 节点已使用的内存
+    std::vector<double> workFrequency = {0.0};      // 节点工作频率
 };
 
 struct Link
