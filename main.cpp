@@ -12,9 +12,21 @@
 #include <chrono>
 #include <nlohmann/json.hpp>
 
+
 int main() {
 
-    
+    std::ifstream file("D:\\Study\\ProjectFile\\Heterogeneous Network Simulation System\\net-simulation\\database\\topo.json");
+    if (!file.is_open())
+    {
+        std::cerr << "Error opening file" << std::endl;
+        return 1;
+    }
+
+    nlohmann::json j;
+    file >> j;
+    // 逐层输出json数据
+    std::cout << j.size() << std::endl;
+
     return 0;
 }
 

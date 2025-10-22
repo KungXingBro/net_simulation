@@ -1,7 +1,7 @@
 //
 // Created by 10704 on 2025/10/14.
 //
-
+#pragma once
 #ifndef NET_SIMULATION_EVENTSCHEDULER_H
 #define NET_SIMULATION_EVENTSCHEDULER_H
 
@@ -21,6 +21,7 @@ struct EventComparator {
 };
 
 class EventScheduler
+#pragma once
 {
 public:
     explicit EventScheduler(NetworkTopology& topology);

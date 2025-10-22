@@ -1,7 +1,7 @@
 //
 // Created by 10704 on 2025/10/13.
 //
-
+#pragma once
 #ifndef NET_SIMULATION_NETWORKTOPOLOGY_H
 #define NET_SIMULATION_NETWORKTOPOLOGY_H
 

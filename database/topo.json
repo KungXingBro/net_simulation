@@ -1,0 +1,13 @@
+{
+  "app_name": "MyApp",
+  "version": "1.2.0",
+  "debug": true,
+  "max_connections": 100,
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "username": "admin",
+    "password": "secret123"
+  },
+  "features": ["logging", "auth", "cache"]
+}

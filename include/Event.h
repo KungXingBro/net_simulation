@@ -2,6 +2,7 @@
 // Created by 10704 on 2025/10/18.
 //
 
+#pragma once
 #ifndef NET_SIMULATION_EVENT_H
 #define NET_SIMULATION_EVENT_H
 #include <chrono>
